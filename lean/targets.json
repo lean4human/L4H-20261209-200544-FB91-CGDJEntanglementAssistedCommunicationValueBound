@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200544-FB91-CGDJEntanglementAssistedCommunicationValueBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be finite-dimensional complex quantum systems of positive dimensions $d_A$ and $d_B$. For every completely positive trace-preserving quantum channel $\\mathcal N:A\\to B$, prove\n$$\n\\operatorname{cv}^{*}(\\mathcal N)\\le d_B\\,\\operatorname{cv}(\\mathcal N).\n$$\nFor a finite classical channel $P$, its communication value is $\\operatorname{cv}(P)=\\sum_y\\max_x P(y\\mid x)$. The unassisted value $\\operatorname{cv}(\\mathcal N)$ is the supremum of this score over all finite families of input density matrices $\\rho_x$ on $A$ and POVMs $\\{\\Pi_y\\}$ on $B$, with $P(y\\mid x)=\\operatorname{Tr}[\\Pi_y\\mathcal N(\\rho_x)]$.\nThe entanglement-assisted value $\\operatorname{cv}^{*}(\\mathcal N)$ is the supremum of the same score when sender and receiver may share a bipartite state $\\varphi^{A'B'}$ of arbitrary finite dimensions. For each input $x$ the sender applies a quantum channel $\\mathcal E_x:A'\\to A$, transmits $A$ through $\\mathcal N$, and the receiver measures a POVM on $BB'$. Thus\n$$\nP(y\\mid x)=\\operatorname{Tr}\\!\\left[\\Pi_y^{BB'}\\left((\\mathcal N\\circ\\mathcal E_x)\\otimes\\operatorname{id}_{B'}\\right)(\\varphi^{A'B'})\\right].\n$$",
+          "title": "Chitambar–George–Doolittle–Junge conjecture on entanglement-assisted communication value",
+          "value": "The bound limits the multiplicative improvement of the single-use communication value from shared entanglement by the output dimension. It extends the factor-two bound in Eq. (99) for qubit channels to all finite input and output dimensions."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 为有限维复量子系统，维数分别为正整数 $d_A$ 和 $d_B$。证明对任意完全正保迹量子信道 $\\mathcal N:A\\to B$，均有\n$$\n\\operatorname{cv}^{*}(\\mathcal N)\\le d_B\\,\\operatorname{cv}(\\mathcal N).\n$$\n有限经典信道 $P$ 的通信值定义为 $\\operatorname{cv}(P)=\\sum_y\\max_x P(y\\mid x)$。无辅助通信值 $\\operatorname{cv}(\\mathcal N)$ 是在所有有限的输入密度矩阵族 $\\rho_x$（系统 $A$ 上）和正算子值测度（POVM）$\\{\\Pi_y\\}$（系统 $B$ 上）中，对上述分数取上确界，其中 $P(y\\mid x)=\\operatorname{Tr}[\\Pi_y\\mathcal N(\\rho_x)]$。\n纠缠辅助通信值 $\\operatorname{cv}^{*}(\\mathcal N)$ 允许发送方与接收方共享任意有限维的二分量子态 $\\varphi^{A'B'}$，并对同一分数取上确界。对应每个输入 $x$，发送方施加量子信道 $\\mathcal E_x:A'\\to A$，将系统 $A$ 经 $\\mathcal N$ 发出，接收方在 $BB'$ 上进行 POVM 测量。此时\n$$\nP(y\\mid x)=\\operatorname{Tr}\\!\\left[\\Pi_y^{BB'}\\left((\\mathcal N\\circ\\mathcal E_x)\\otimes\\operatorname{id}_{B'}\\right)(\\varphi^{A'B'})\\right].\n$$",
+          "title": "Chitambar–George–Doolittle–Junge 纠缠辅助通信值上界猜想",
+          "value": "该上界以输出维数约束共享纠缠对单次信道使用通信值的乘性增益，将式 (99) 的量子比特信道二倍上界推广到任意有限输入和输出维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Chitambar",
+          "Ian George",
+          "Brian Doolittle",
+          "Marius Junge"
+        ],
+        "locator": "arXiv:2109.11144v1, § VI, unnumbered Conjecture, p. 13, Eq. (100). Definitions 1 and 3 on pp. 2 and 12, Eqs. (1)–(4), (87)–(88); § II, pp. 2–3 for finite-dimensional systems and positivity.",
+        "path": "README.md",
+        "prior_credit": "Chitambar, George, Doolittle and Junge posed Eq. (100) in the 2021 preprint and established the qubit-channel case in Eq. (99). TrureTuring establishes the full conjecture using the cited fixed operational definitions and result declaration.",
+        "revision": "8b5123852eaac66882c040b2d74864646a4bc0e2",
+        "sha256": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea"
+      },
+      "state": "preparing",
+      "target_digest": "df7e27407c4802a5c98b0e8991d276540ff838de3b744f57147f37c6b820b2e6"
+    }
+  }
 }
