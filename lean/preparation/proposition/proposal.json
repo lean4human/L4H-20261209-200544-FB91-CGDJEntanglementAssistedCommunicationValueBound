@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be finite-dimensional complex quantum systems of positive dimensions $d_A$ and $d_B$. For every completely positive trace-preserving quantum channel $\\mathcal N:A\\to B$, prove",
+      "id": "channel-domain",
+      "lean_fragment": "def ChitambarCV.IsChannel {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Prop :=\n  (∀ (n : ℕ) (X : Matrix (Fin a × Fin n) (Fin a × Fin n) ℂ),\n    X.PosSemidef →\n      (ChitambarCV.kron N (LinearMap.id : ChitambarCV.MatrixMap (Fin n) (Fin n) ℂ) X).PosSemidef) ∧\n    ∀ X, trace (N X) = trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite classical channel $P$, its communication value is $\\operatorname{cv}(P)=\\sum_y\\max_x P(y\\mid x)$.",
+      "id": "classical-score",
+      "lean_fragment": "noncomputable def ChitambarCV.classicalCV {n n' : ℕ} (hn : 1 ≤ n)\n    (P : Fin n' → Fin n → ℝ) : ℝ :=\n  ∑ y, Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ (P y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unassisted value $\\operatorname{cv}(\\mathcal N)$ is the supremum of this score over all finite families of input density matrices $\\rho_x$ on $A$ and POVMs $\\{\\Pi_y\\}$ on $B$, with $P(y\\mid x)=\\operatorname{Tr}[\\Pi_y\\mathcal N(\\rho_x)]$.",
+      "id": "unassisted-value",
+      "lean_fragment": "def ChitambarCV.commValues {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Set ℝ :=\n  {v | ∃ (n n' : ℕ) (hn : 1 ≤ n), 1 ≤ n' ∧\n    ∃ (ρ : Fin n → Matrix (Fin a) (Fin a) ℂ)\n      (M : Fin n' → Matrix (Fin b) (Fin b) ℂ),\n      (∀ x, (ρ x).PosSemidef ∧ trace (ρ x) = 1) ∧\n      (∀ y, (M y).PosSemidef) ∧ ∑ y, M y = 1 ∧\n      v = ChitambarCV.classicalCV hn (fun y x => (trace (M y * N (ρ x))).re)}\n\n/-- Operational communication value, Definition 1. -/\nnoncomputable def ChitambarCV.commValue {a b : ℕ}\n    (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : ℝ :=\n  sSup (ChitambarCV.commValues N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entanglement-assisted value $\\operatorname{cv}^{*}(\\mathcal N)$ is the supremum of the same score when sender and receiver may share a bipartite state $\\varphi^{A'B'}$ of arbitrary finite dimensions. For each input $x$ the sender applies a quantum channel $\\mathcal E_x:A'\\to A$, transmits $A$ through $\\mathcal N$, and the receiver measures a POVM on $BB'$. Thus\n$$\nP(y\\mid x)=\\operatorname{Tr}\\!\\left[\\Pi_y^{BB'}\\left((\\mathcal N\\circ\\mathcal E_x)\\otimes\\operatorname{id}_{B'}\\right)(\\varphi^{A'B'})\\right].\n$$",
+      "id": "assisted-value",
+      "lean_fragment": "def ChitambarCV.eaCommValues {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Set ℝ :=\n  {v | ∃ (a' b' n n' : ℕ) (hn : 1 ≤ n), 1 ≤ n' ∧\n    ∃ (φ : Matrix (Fin a' × Fin b') (Fin a' × Fin b') ℂ)\n      (E : Fin n → ChitambarCV.MatrixMap (Fin a') (Fin a) ℂ)\n      (M : Fin n' → Matrix (Fin b × Fin b') (Fin b × Fin b') ℂ),\n      (φ.PosSemidef ∧ trace φ = 1) ∧ (∀ x, ChitambarCV.IsChannel (E x)) ∧\n      (∀ y, (M y).PosSemidef) ∧ ∑ y, M y = 1 ∧\n      v = ChitambarCV.classicalCV hn (fun y x =>\n        (trace (M y * ChitambarCV.kron (N ∘ₗ E x)\n          (LinearMap.id : ChitambarCV.MatrixMap (Fin b') (Fin b') ℂ) φ)).re)}\n\n/-- Entanglement-assisted communication value, Definition 3. -/\nnoncomputable def ChitambarCV.eaCommValue {a b : ℕ}\n    (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : ℝ :=\n  sSup (ChitambarCV.eaCommValues N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All systems are finite-dimensional over $\\mathbb C$. The input and output dimensions obey $d_A,d_B\\ge 1$. A density matrix is positive semidefinite with trace one. The POVM effects are positive semidefinite and sum to the identity on the measured system. Both $\\mathcal N$ and each encoding $\\mathcal E_x$ are complex-linear, completely positive and trace-preserving. The number of classical inputs and outputs is an arbitrary positive integer in each optimization, and the shared state in the assisted optimization may have arbitrary finite local dimensions.",
+      "id": "normalization-and-finiteness",
+      "lean_fragment": "def ChitambarCV.commValues {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Set ℝ :=\n  {v | ∃ (n n' : ℕ) (hn : 1 ≤ n), 1 ≤ n' ∧\n    ∃ (ρ : Fin n → Matrix (Fin a) (Fin a) ℂ)\n      (M : Fin n' → Matrix (Fin b) (Fin b) ℂ),\n      (∀ x, (ρ x).PosSemidef ∧ trace (ρ x) = 1) ∧\n      (∀ y, (M y).PosSemidef) ∧ ∑ y, M y = 1 ∧\n      v = ChitambarCV.classicalCV hn (fun y x => (trace (M y * N (ρ x))).re)}\n\n/-- Operational communication value, Definition 1. -/\nnoncomputable def ChitambarCV.commValue {a b : ℕ}\n    (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : ℝ :=\n  sSup (ChitambarCV.commValues N)\n\n/-- Values over all finite shared states, local encoding channels and joint POVMs. -/\ndef ChitambarCV.eaCommValues {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Set ℝ :=\n  {v | ∃ (a' b' n n' : ℕ) (hn : 1 ≤ n), 1 ≤ n' ∧\n    ∃ (φ : Matrix (Fin a' × Fin b') (Fin a' × Fin b') ℂ)\n      (E : Fin n → ChitambarCV.MatrixMap (Fin a') (Fin a) ℂ)\n      (M : Fin n' → Matrix (Fin b × Fin b') (Fin b × Fin b') ℂ),\n      (φ.PosSemidef ∧ trace φ = 1) ∧ (∀ x, ChitambarCV.IsChannel (E x)) ∧\n      (∀ y, (M y).PosSemidef) ∧ ∑ y, M y = 1 ∧\n      v = ChitambarCV.classicalCV hn (fun y x =>\n        (trace (M y * ChitambarCV.kron (N ∘ₗ E x)\n          (LinearMap.id : ChitambarCV.MatrixMap (Fin b') (Fin b') ℂ) φ)).re)}\n\n/-- Entanglement-assisted communication value, Definition 3. -/\nnoncomputable def ChitambarCV.eaCommValue {a b : ℕ}\n    (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : ℝ :=\n  sSup (ChitambarCV.eaCommValues N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{cv}^{*}(\\mathcal N)\\le d_B\\,\\operatorname{cv}(\\mathcal N).\n$$",
+      "id": "output-dimension-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → ∀ N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ,\n    ChitambarCV.IsChannel N → ChitambarCV.eaCommValue N ≤ (b : ℝ) * ChitambarCV.commValue N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b5123852eaac66882c040b2d74864646a4bc0e2",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the whole output-dimension bound using the two operational suprema, including arbitrary finite ancillary systems and both alphabets. The result at the pinned TrureTuring revision proves this same quantified inequality.",
+      "credit": "Eric Chitambar, Ian George, Brian Doolittle and Marius Junge posed Eq. (100) and established the qubit case in Eq. (99). TrureTuring supplies the general Lean proof at the pinned result declaration. The matrix-map tensor code credits Alex Meiburg’s Physlib.",
+      "motivation": "The communication value measures the optimal one-use guessing score for finite classical messages sent through a quantum channel. The 2021 preprint asks how much this value can increase under shared entanglement.",
+      "statement": "Let $A$ and $B$ be finite-dimensional complex quantum systems of positive dimensions $d_A$ and $d_B$. For every completely positive trace-preserving quantum channel $\\mathcal N:A\\to B$, prove\n$$\n\\operatorname{cv}^{*}(\\mathcal N)\\le d_B\\,\\operatorname{cv}(\\mathcal N).\n$$\nFor a finite classical channel $P$, its communication value is $\\operatorname{cv}(P)=\\sum_y\\max_x P(y\\mid x)$. The unassisted value $\\operatorname{cv}(\\mathcal N)$ is the supremum of this score over all finite families of input density matrices $\\rho_x$ on $A$ and POVMs $\\{\\Pi_y\\}$ on $B$, with $P(y\\mid x)=\\operatorname{Tr}[\\Pi_y\\mathcal N(\\rho_x)]$.\nThe entanglement-assisted value $\\operatorname{cv}^{*}(\\mathcal N)$ is the supremum of the same score when sender and receiver may share a bipartite state $\\varphi^{A'B'}$ of arbitrary finite dimensions. For each input $x$ the sender applies a quantum channel $\\mathcal E_x:A'\\to A$, transmits $A$ through $\\mathcal N$, and the receiver measures a POVM on $BB'$. Thus\n$$\nP(y\\mid x)=\\operatorname{Tr}\\!\\left[\\Pi_y^{BB'}\\left((\\mathcal N\\circ\\mathcal E_x)\\otimes\\operatorname{id}_{B'}\\right)(\\varphi^{A'B'})\\right].\n$$",
+      "title": "Chitambar–George–Doolittle–Junge conjecture on entanglement-assisted communication value"
+    },
+    "zh": {
+      "contribution": "冻结目标以无辅助和纠缠辅助协议的两个上确界陈述完整上界。双方辅助系统和经典字母表均可取任意有限大小。固定的 TrureTuring 声明证明同一全称不等式。",
+      "credit": "Eric Chitambar、Ian George、Brian Doolittle 与 Marius Junge 在 2021 年预印本提出式 (100)，并在式 (99) 给出量子比特信道特例。一般情形的 Lean 证明来自 TrureTuring 固定声明。矩阵映射张量定义注明改编自 Alex Meiburg 的 Physlib。",
+      "motivation": "通信值衡量使用量子信道一次传送有限经典消息时所能取得的最优猜测分数。论文询问共享纠缠能使这一分数提高多少。",
+      "statement": "设 $A$ 和 $B$ 为有限维复量子系统，维数分别为正整数 $d_A$ 和 $d_B$。证明对任意完全正保迹量子信道 $\\mathcal N:A\\to B$，均有\n$$\n\\operatorname{cv}^{*}(\\mathcal N)\\le d_B\\,\\operatorname{cv}(\\mathcal N).\n$$\n有限经典信道 $P$ 的通信值定义为 $\\operatorname{cv}(P)=\\sum_y\\max_x P(y\\mid x)$。无辅助通信值 $\\operatorname{cv}(\\mathcal N)$ 是在所有有限的输入密度矩阵族 $\\rho_x$（系统 $A$ 上）和正算子值测度（POVM）$\\{\\Pi_y\\}$（系统 $B$ 上）中，对上述分数取上确界，其中 $P(y\\mid x)=\\operatorname{Tr}[\\Pi_y\\mathcal N(\\rho_x)]$。\n纠缠辅助通信值 $\\operatorname{cv}^{*}(\\mathcal N)$ 允许发送方与接收方共享任意有限维的二分量子态 $\\varphi^{A'B'}$，并对同一分数取上确界。对应每个输入 $x$，发送方施加量子信道 $\\mathcal E_x:A'\\to A$，将系统 $A$ 经 $\\mathcal N$ 发出，接收方在 $BB'$ 上进行 POVM 测量。此时\n$$\nP(y\\mid x)=\\operatorname{Tr}\\!\\left[\\Pi_y^{BB'}\\left((\\mathcal N\\circ\\mathcal E_x)\\otimes\\operatorname{id}_{B'}\\right)(\\varphi^{A'B'})\\right].\n$$",
+      "title": "Chitambar–George–Doolittle–Junge 纠缠辅助通信值上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200544-FB91-CGDJEntanglementAssistedCommunicationValueBound",
+  "review_scope": {
+    "boundary_cases": "Dimension one and one-element alphabets are included. Empty alphabets are excluded explicitly. An empty ancillary system is excluded by trace-one normalization.",
+    "correspondence": {
+      "conclusion": "The conclusion compares the assisted value with the output dimension times the unassisted value through a weak inequality. The variables a and b are the input and output dimensions respectively.",
+      "correspondence": "The finite matrix algebras give coordinate realizations of the systems. The score, the traces, the channel tensor identity and the two protocol sets unfold to the expressions and ranges of the fixed paper.",
+      "definitions": "Eq. (1) defines the sum of the output-wise maxima. Definition 1, Eqs. (2)–(4), and Definition 3, Eqs. (87)–(88), determine the two single-use operational values.",
+      "hypotheses": "Section II works with finite-dimensional complex systems. The problem quantifies positive input and output dimensions, CPTP maps, normalized positive states, and finite POVMs.",
+      "reviewer": "site-review-qxVdY2HesRPqiRclZL_7iL8IwdIl0-TSSq_haO5pipk",
+      "scope": "The manuscript records the general Eq. (100) as an open question in the cited version. Eq. (99) is its qubit special case. The pinned TrureTuring result is credited for the general Lean proof.",
+      "source_statement": "The unnumbered conjecture in Section VI, page 13, Eq. (100) of arXiv:2109.11144v1 asks for the upper bound on the entanglement-assisted communication value for every finite-dimensional CPTP channel."
+    },
+    "dependencies": "The target imports Mathlib and defines both optimizations from matrix positivity, linear maps and finite sums. The proof citation imports the pinned TrureTuring module and delegates compilation and proof verification to the topic CI.",
+    "domains": "Finite natural dimensions index complex matrices. Classical alphabets are Fin n and Fin n′, and admissible scores and the bound are real. The assisted protocol’s ancillary systems have independent finite dimensions.",
+    "nonvacuity": "For any positive input and output sizes, trace-and-prepare is CPTP. Single-outcome identity POVMs give a score of one in each optimization. Eq. (9) and Theorem 6 give finite operational bounds.",
+    "preparer": "site-publication-8b5123852eaac66882c040b2d74864646a4bc0e2",
+    "reviewer": "site-review-qxVdY2HesRPqiRclZL_7iL8IwdIl0-TSSq_haO5pipk",
+    "source_sha256": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea",
+    "target_digest": "df7e27407c4802a5c98b0e8991d276540ff838de3b744f57147f37c6b820b2e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Chitambar",
+      "Ian George",
+      "Brian Doolittle",
+      "Marius Junge"
+    ],
+    "locator": "arXiv:2109.11144v1, § VI, unnumbered Conjecture, p. 13, Eq. (100). Definitions 1 and 3 on pp. 2 and 12, Eqs. (1)–(4), (87)–(88); § II, pp. 2–3 for finite-dimensional systems and positivity.",
+    "path": "README.md",
+    "prior_credit": "Chitambar, George, Doolittle and Junge posed Eq. (100) in the 2021 preprint and established the qubit-channel case in Eq. (99). TrureTuring establishes the full conjecture using the cited fixed operational definitions and result declaration.",
+    "revision": "8b5123852eaac66882c040b2d74864646a4bc0e2",
+    "sha256": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea"
+  },
+  "source_digest": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea",
+  "sources": {
+    "README.md": {
+      "sha256": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Complex linear maps between matrix algebras. -/\nabbrev ChitambarCV.MatrixMap (A B R : Type*) [Semiring R] :=\n  Matrix A A R →ₗ[R] Matrix B B R\n\n/-- Tensor product of linear matrix maps, using the standard matrix-unit bases.\nAdapted from Alex Meiburg, Physlib (Apache-2.0), as recorded in\nTrureTuring's FiniteKrausChannel.lean at the cited fixed revision. -/\nnoncomputable def ChitambarCV.kron {A B C D R : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [Fintype D] [DecidableEq C]\n    [CommSemiring R] (M₁ : ChitambarCV.MatrixMap A B R)\n    (M₂ : ChitambarCV.MatrixMap C D R) :\n    ChitambarCV.MatrixMap (A × C) (B × D) R :=\n  let h₁ := (LinearMap.toMatrix\n      (Module.Basis.tensorProduct (Matrix.stdBasis R A A) (Matrix.stdBasis R C C))\n      (Module.Basis.tensorProduct (Matrix.stdBasis R B B) (Matrix.stdBasis R D D)))\n    (TensorProduct.map M₁ M₂)\n  let r₁ := Equiv.prodProdProdComm B B D D\n  let r₂ := Equiv.prodProdProdComm A A C C\n  let h₂ := Matrix.reindex r₁ r₂ h₁\n  Matrix.toLin (Matrix.stdBasis R (A × C) (A × C))\n    (Matrix.stdBasis R (B × D) (B × D)) h₂\n\n/-- Complete positivity and trace preservation. -/\ndef ChitambarCV.IsChannel {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Prop :=\n  (∀ (n : ℕ) (X : Matrix (Fin a × Fin n) (Fin a × Fin n) ℂ),\n    X.PosSemidef →\n      (ChitambarCV.kron N (LinearMap.id : ChitambarCV.MatrixMap (Fin n) (Fin n) ℂ) X).PosSemidef) ∧\n    ∀ X, trace (N X) = trace X\n\n/-- Classical communication value, Eq. (1). -/\nnoncomputable def ChitambarCV.classicalCV {n n' : ℕ} (hn : 1 ≤ n)\n    (P : Fin n' → Fin n → ℝ) : ℝ :=\n  ∑ y, Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ (P y)\n\n/-- Values of all finite state encodings and finite POVM decodings. -/\ndef ChitambarCV.commValues {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Set ℝ :=\n  {v | ∃ (n n' : ℕ) (hn : 1 ≤ n), 1 ≤ n' ∧\n    ∃ (ρ : Fin n → Matrix (Fin a) (Fin a) ℂ)\n      (M : Fin n' → Matrix (Fin b) (Fin b) ℂ),\n      (∀ x, (ρ x).PosSemidef ∧ trace (ρ x) = 1) ∧\n      (∀ y, (M y).PosSemidef) ∧ ∑ y, M y = 1 ∧\n      v = ChitambarCV.classicalCV hn (fun y x => (trace (M y * N (ρ x))).re)}\n\n/-- Operational communication value, Definition 1. -/\nnoncomputable def ChitambarCV.commValue {a b : ℕ}\n    (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : ℝ :=\n  sSup (ChitambarCV.commValues N)\n\n/-- Values over all finite shared states, local encoding channels and joint POVMs. -/\ndef ChitambarCV.eaCommValues {a b : ℕ} (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : Set ℝ :=\n  {v | ∃ (a' b' n n' : ℕ) (hn : 1 ≤ n), 1 ≤ n' ∧\n    ∃ (φ : Matrix (Fin a' × Fin b') (Fin a' × Fin b') ℂ)\n      (E : Fin n → ChitambarCV.MatrixMap (Fin a') (Fin a) ℂ)\n      (M : Fin n' → Matrix (Fin b × Fin b') (Fin b × Fin b') ℂ),\n      (φ.PosSemidef ∧ trace φ = 1) ∧ (∀ x, ChitambarCV.IsChannel (E x)) ∧\n      (∀ y, (M y).PosSemidef) ∧ ∑ y, M y = 1 ∧\n      v = ChitambarCV.classicalCV hn (fun y x =>\n        (trace (M y * ChitambarCV.kron (N ∘ₗ E x)\n          (LinearMap.id : ChitambarCV.MatrixMap (Fin b') (Fin b') ℂ) φ)).re)}\n\n/-- Entanglement-assisted communication value, Definition 3. -/\nnoncomputable def ChitambarCV.eaCommValue {a b : ℕ}\n    (N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ) : ℝ :=\n  sSup (ChitambarCV.eaCommValues N)\n\n/-- The unnumbered conjecture of Section VI, Eq. (100). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → ∀ N : ChitambarCV.MatrixMap (Fin a) (Fin b) ℂ,\n    ChitambarCV.IsChannel N → ChitambarCV.eaCommValue N ≤ (b : ℝ) * ChitambarCV.commValue N\n",
+    "state": "preparing",
+    "target_digest": "df7e27407c4802a5c98b0e8991d276540ff838de3b744f57147f37c6b820b2e6"
+  },
+  "target_id": "proposition"
+}

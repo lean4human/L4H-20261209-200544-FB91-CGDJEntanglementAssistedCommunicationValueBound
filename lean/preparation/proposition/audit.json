@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The outer quantifiers include a = 1 and b = 1. The complete-positivity test at ancilla size zero involves the unique empty matrix and is automatic.",
+      "clause": "channel-domain",
+      "conclusion": "The domain supplies N to both operational communication values with b retained as the dimension of the receiving system in the bound.",
+      "definitions": "An orthonormal basis identifies operators on a finite complex Hilbert space with complex matrices indexed by Fin. MatrixMap is complex linear, and IsChannel tests positivity after tensoring with the identity at every finite ancilla size.",
+      "dependencies": "Target.lean lines 7–33 build the complex-linear tensor product in the matrix-unit bases and apply the identity map on the ancillary factor. These implement the CPTP convention in Section II.",
+      "hypotheses": "The guards require a and b to be at least one and require complete positivity and trace preservation for N. The trace equation applies to all matrices, as it does for a trace-preserving linear map.",
+      "nonvacuity": "In every allowed output dimension a rank-one density matrix exists. Sending X to its trace times this density matrix gives a channel for every allowed input dimension.",
+      "quantifiers": "The opening sentence and Eq. (100) quantify every channel for every positive finite input and output dimension. The last two lines of Target.lean quantify a, b and N in that order.",
+      "scope_and_credit": "The domain is the paper’s finite-dimensional convention in Section II and the CPTP domain specified by Chitambar, George, Doolittle and Junge in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there is one input, each maximum returns the sole entry and the sum is one. For one output its conditional probability is one for every input.",
+      "clause": "classical-score",
+      "conclusion": "The returned real is exactly the sum of the output-wise maxima in Eq. (1), the operational score used in both subsequent suprema.",
+      "definitions": "The family P is indexed as P y x in Lean, corresponding to the conditional probability P(y given x). Finset.univ.sup’ supplies a finite maximum and the outer finite sum runs over Fin n′.",
+      "dependencies": "The witness with index zero in classicalCV uses 1 ≤ n to make the finite maximum well-defined. The probability normalization comes from the two protocol definitions.",
+      "hypotheses": "Both protocol sets require positive classical input and output counts. The probability matrix fed to the score is induced by valid encodings and the appropriate POVM.",
+      "nonvacuity": "The one-input, one-output conditional distribution with entry one already gives a valid classical channel and a score of one.",
+      "quantifiers": "The score sums over all finite output labels y and independently maximizes over the finite input labels x for each fixed y.",
+      "scope_and_credit": "The paper’s authors define this single-use classical communication value in Eq. (1) on page 1. Both quantum definitions use this quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Alphabet sizes equal to one are permitted. Zero POVM effects are permitted whenever all effects still sum to the identity.",
+      "clause": "unassisted-value",
+      "conclusion": "The supremum of the combined score set equals the successive maximum for fixed alphabet sizes and supremum over sizes in Definition 1. Fixed-size score functions are continuous on their compact feasible sets.",
+      "definitions": "As in Eqs. (2)–(4), the Born rule uses the effect indexed by y and the channel output of the state indexed by x. Its trace is real for the product of two positive semidefinite matrices.",
+      "dependencies": "The set commValues evaluates classicalCV on the real part of the Born-rule trace, and commValue takes sSup of that exact set.",
+      "hypotheses": "Every input matrix is positive semidefinite with trace one. Every output effect is positive semidefinite and the effects sum to the identity. N is CPTP by the enclosing target.",
+      "nonvacuity": "A rank-one input state and a one-effect identity POVM give score one. The paper’s Eq. (9) and Eq. (10) give the finite upper bound d_B.",
+      "quantifiers": "For every pair of positive alphabet sizes the admissible scores range over all families of input density matrices and all POVMs on B. The real supremum ranges over the union of these scores.",
+      "scope_and_credit": "These are the source’s unassisted single-use protocols of Definition 1 on page 2, using the score from Eq. (1) on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One-dimensional local ancillary factors are allowed. An empty ancillary factor would give an empty shared matrix with trace zero and cannot satisfy trace φ = 1.",
+      "clause": "assisted-value",
+      "conclusion": "Taking the supremum over the score set implements Eq. (88). Product and mixed states are admitted in the same operational optimization. Any such protocol can also share an entangled ancillary pair with both added factors ignored, giving the same statistics.",
+      "definitions": "The Born expression in Eq. (87) is the trace of the joint effect against the encoded state after N, with the identity on B′. The product index Fin b × Fin b′ represents the joint system BB′.",
+      "dependencies": "ChitambarCV.kron resolves the tensor of N composed with E x and the identity at dimension b′. The paper’s Theorem 6 identifies the assisted optimum with a finite-dimensional semidefinite program.",
+      "hypotheses": "The shared state is positive semidefinite with trace one. Every local encoder is CPTP, and the positive joint POVM effects sum to the identity on BB′.",
+      "nonvacuity": "One-dimensional ancillary factors, the scalar unit shared state, an encoder preparing any input density matrix, and the joint identity effect give a feasible strategy with score one.",
+      "quantifiers": "Definition 3 ranges over arbitrary finite local dimensions and shared states, positive classical alphabet sizes, an encoder for each x, and one joint decoding POVM indexed by y.",
+      "scope_and_credit": "The operational setup is the authors’ Eq. (87) and Definition 3. The prose after Eq. (88) uses a state-family symbol in its description of the maximum, and Eq. (87) specifies CPTP encoders and the joint POVM.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin n and Fin n′ are nonempty by the explicit natural number guards, and trace one forces both shared dimensions to be positive even when a′ and b′ are introduced as unrestricted naturals.",
+      "clause": "normalization-and-finiteness",
+      "conclusion": "The normalization conditions turn both trace expressions into real nonnegative conditional probabilities whose sum over y is one for each fixed x.",
+      "definitions": "A density matrix is positive semidefinite of trace one. The effects of a POVM are positive semidefinite and sum to the unit matrix on the system being measured.",
+      "dependencies": "Section II specifies density operator normalization. Definitions 1 and 3 specify the respective systems for state preparation, CPTP encoding, and POVM measurement.",
+      "hypotheses": "The paired scalar and matrix data are over the complex numbers. The main channel and assisted encoders also preserve the trace of every matrix and are positive after all finite identity extensions.",
+      "nonvacuity": "For every pair of positive alphabet sizes one can repeat a fixed state or encoding and assign the identity effect to one outcome and zero effects to the rest.",
+      "quantifiers": "Encoding states and encoders are constrained at each input x and effects are constrained at each output y. The positive finite input and output counts of both protocol sets are arbitrary.",
+      "scope_and_credit": "The frozen assumptions unpack the physical conventions of the source and make explicit the positive alphabet sizes used in the finite guessing protocols.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When b = 1 the multiplier is one. When a = 1 and b is positive the coefficient is still b, so the direction and chosen dimension persist in those cases.",
+      "clause": "output-dimension-bound",
+      "conclusion": "Eq. (100) is an upper bound on the assisted value with coefficient d_B. The Lean conclusion has the same weak inequality, the same two values and the factor (b : ℝ).",
+      "definitions": "The left-hand side is the real supremum of assisted scores. The right-hand side is the real cast of the output dimension times the real supremum of unassisted scores.",
+      "dependencies": "The frozen conclusion invokes the two operational definitions in Target.lean. Separate proof evidence identifies the matching result declaration at the fixed TrureTuring revision.",
+      "hypotheses": "There is no restriction on the channel beyond complete positivity, trace preservation and the positive finite dimensions in the outer binders.",
+      "nonvacuity": "CPTP maps exist for all positive sizes and both admissible score sets contain one. The paper’s bounds in Eq. (9) and Theorem 6 show the operational suprema are finite.",
+      "quantifiers": "The inequality is asserted for every pair of positive finite dimensions and every CPTP channel between the two associated matrix algebras.",
+      "scope_and_credit": "The authors gave the qubit case in Eq. (99) and posed the general bound in Eq. (100) in the 2021 preprint. The fixed TrureTuring result supplies the general Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6767746a4424d26f4b35e793319ebe160db038e8bf5cf5e05a30774821233020",
+  "repository": "lean4human/L4H-20261209-200544-FB91-CGDJEntanglementAssistedCommunicationValueBound",
+  "reviewer_operation": "site-review-qxVdY2HesRPqiRclZL_7iL8IwdIl0-TSSq_haO5pipk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the channel domain, the classical score, the unassisted and assisted protocol values, the normalization and finiteness assumptions, and the full conclusion of Eq. (100). On page 12 Eq. (87) sets the roles of the local encoder and joint POVM in Definition 3. Both decoded languages preserve the quantum systems, signs, operator order, subscripts and all bounds. The earlier qubit case in Eq. (99) supplies context and the general statement is credited to the authors of the cited preprint.",
+  "source_digest": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea",
+  "target_id": "proposition"
+}
