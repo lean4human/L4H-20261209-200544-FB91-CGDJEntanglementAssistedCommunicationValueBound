@@ -24,6 +24,30 @@
           "value": "该上界以输出维数约束共享纠缠对单次信道使用通信值的乘性增益，将式 (99) 的量子比特信道二倍上界推广到任意有限输入和输出维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and one-element alphabets are included. Empty alphabets are excluded explicitly. An empty ancillary system is excluded by trace-one normalization.",
+        "correspondence": {
+          "conclusion": "The conclusion compares the assisted value with the output dimension times the unassisted value through a weak inequality. The variables a and b are the input and output dimensions respectively.",
+          "correspondence": "The finite matrix algebras give coordinate realizations of the systems. The score, the traces, the channel tensor identity and the two protocol sets unfold to the expressions and ranges of the fixed paper.",
+          "definitions": "Eq. (1) defines the sum of the output-wise maxima. Definition 1, Eqs. (2)–(4), and Definition 3, Eqs. (87)–(88), determine the two single-use operational values.",
+          "hypotheses": "Section II works with finite-dimensional complex systems. The problem quantifies positive input and output dimensions, CPTP maps, normalized positive states, and finite POVMs.",
+          "reviewer": "site-review-qxVdY2HesRPqiRclZL_7iL8IwdIl0-TSSq_haO5pipk",
+          "scope": "The manuscript records the general Eq. (100) as an open question in the cited version. Eq. (99) is its qubit special case. The pinned TrureTuring result is credited for the general Lean proof.",
+          "source_statement": "The unnumbered conjecture in Section VI, page 13, Eq. (100) of arXiv:2109.11144v1 asks for the upper bound on the entanglement-assisted communication value for every finite-dimensional CPTP channel."
+        },
+        "dependencies": "The target imports Mathlib and defines both optimizations from matrix positivity, linear maps and finite sums. The proof citation imports the pinned TrureTuring module and delegates compilation and proof verification to the topic CI.",
+        "domains": "Finite natural dimensions index complex matrices. Classical alphabets are Fin n and Fin n′, and admissible scores and the bound are real. The assisted protocol’s ancillary systems have independent finite dimensions.",
+        "evidence": {
+          "audit_sha256": "c323c9749e3763e95ec92216679d5bf32343524afb9b764776264c3d8914d5c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6767746a4424d26f4b35e793319ebe160db038e8bf5cf5e05a30774821233020"
+        },
+        "nonvacuity": "For any positive input and output sizes, trace-and-prepare is CPTP. Single-outcome identity POVMs give a score of one in each optimization. Eq. (9) and Theorem 6 give finite operational bounds.",
+        "preparer": "site-publication-8b5123852eaac66882c040b2d74864646a4bc0e2",
+        "reviewer": "site-review-qxVdY2HesRPqiRclZL_7iL8IwdIl0-TSSq_haO5pipk",
+        "source_sha256": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea",
+        "target_digest": "df7e27407c4802a5c98b0e8991d276540ff838de3b744f57147f37c6b820b2e6"
+      },
       "source": {
         "authors": [
           "Eric Chitambar",
@@ -37,7 +61,7 @@
         "revision": "8b5123852eaac66882c040b2d74864646a4bc0e2",
         "sha256": "3985fb1bb4c0061ebb541ed03adab3348b36473683bcd63fcc580f4553c999ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df7e27407c4802a5c98b0e8991d276540ff838de3b744f57147f37c6b820b2e6"
     }
   }
